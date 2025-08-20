@@ -13,8 +13,8 @@ public class Validations {
         return userRepo.existsByEmail(email);
     }
 
-    public boolean emptyDetails(String firstName, String lastName, String email, String password){
-        return firstName.isBlank() || lastName.isBlank() || email.isBlank() || password.isBlank();
+    public boolean emptyDetails(String firstName, String email, String password){
+        return firstName.isBlank() || email.isBlank() || password.isBlank();
     }
 
     public void validatePassword(String password){

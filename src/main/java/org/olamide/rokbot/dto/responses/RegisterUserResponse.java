@@ -3,6 +3,7 @@ package org.olamide.rokbot.dto.responses;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Getter
@@ -10,8 +11,7 @@ import java.time.LocalDateTime;
 public class RegisterUserResponse {
     private String id;
     private String firstName;
-    private String lastName;
     private String email;
-    private LocalDateTime createdAt;
+    private Instant createdAt;
     private String message;
 }

@@ -5,15 +5,14 @@ import org.olamide.rokbot.Exceptions.EmailExistException;
 import org.olamide.rokbot.Exceptions.EmptyDetailsException;
 import org.olamide.rokbot.Exceptions.PasswordSizeException;
 import org.olamide.rokbot.dto.requests.LoginRequest;
+import org.olamide.rokbot.dto.requests.OAuthRequest;
 import org.olamide.rokbot.dto.requests.RegisterUserRequest;
 import org.olamide.rokbot.dto.responses.LoginResponse;
 import org.olamide.rokbot.dto.responses.RegisterUserResponse;
 import org.olamide.rokbot.service.AuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-
 import static org.junit.jupiter.api.Assertions.*;
-
 
 @SpringBootTest
 public class AuthServiceTest {
@@ -21,13 +20,15 @@ public class AuthServiceTest {
     @Autowired
     private AuthService authService;
 
+    @Autowired
+    private GoogleOAuthService googleService;
+
     @Test
     public void testThatUserCanRegister(){
         RegisterUserRequest request = new RegisterUserRequest();
         request.setEmail("raheemhawanat@gmail.com");
         request.setPassword("RaheemOlamide");
-        request.setFirstName("Hawanah");
-        request.setLastName("Temitope");
+        request.setUserName("Hawanah");
         RegisterUserResponse response = authService.register(request);
 
         assertNotNull(response);
@@ -40,44 +41,30 @@ public class AuthServiceTest {
         RegisterUserRequest request = new RegisterUserRequest();
         request.setEmail("raheemhawanat@gmail.com");
         request.setPassword("Olamide");
-        request.setFirstName("Hawanah");
-        request.setLastName("Temitope");
+        request.setUserName("Hawanah");
         assertThrows(EmailExistException.class, () -> {
             authService.register(request);
         });
     }
 
     @Test
-    public void testThatUserCannotRegisterWithoutFirstName(){
+    public void testThatUserCannotRegisterWithoutUserName(){
         RegisterUserRequest request = new RegisterUserRequest();
         request.setEmail("raheemhawaat@gmail.com");
         request.setPassword("Olamide");
-        request.setFirstName("");
-        request.setLastName("Temitope");
+        request.setUserName("");
         assertThrows(EmptyDetailsException.class, () -> {
             authService.register(request);
         });
     }
 
-    @Test
-    public void testThatUserCannotRegisterWithoutLastName(){
-        RegisterUserRequest request = new RegisterUserRequest();
-        request.setEmail("raheemhawaat@gmail.com");
-        request.setPassword("Olamide");
-        request.setFirstName("Hawanah");
-        request.setLastName("");
-        assertThrows(EmptyDetailsException.class, () -> {
-            authService.register(request);
-        });
-    }
 
     @Test
     public void testThatUserCannotRegisterWithoutEmail(){
         RegisterUserRequest request = new RegisterUserRequest();
         request.setEmail("");
         request.setPassword("Olamide");
-        request.setFirstName("Hawanah");
-        request.setLastName("Temitope");
+        request.setUserName("Hawanah");
         assertThrows(EmptyDetailsException.class, () -> {
             authService.register(request);
         });
@@ -88,8 +75,7 @@ public class AuthServiceTest {
         RegisterUserRequest request = new RegisterUserRequest();
         request.setEmail("raheemhawaat@gmail.com");
         request.setPassword("");
-        request.setFirstName("Hawanah");
-        request.setLastName("Temitope");
+        request.setUserName("Hawanah");
         assertThrows(EmptyDetailsException.class, () -> {
             authService.register(request);
         });
@@ -100,8 +86,7 @@ public class AuthServiceTest {
         RegisterUserRequest request = new RegisterUserRequest();
         request.setEmail("rahimhawaat@gmail.com");
         request.setPassword("olamid");
-        request.setFirstName("Hawanah");
-        request.setLastName("Temitope");
+        request.setUserName("Hawanah");
         assertThrows(PasswordSizeException.class, () -> {
             authService.register(request);
         });
@@ -112,21 +97,28 @@ public class AuthServiceTest {
         RegisterUserRequest request = new RegisterUserRequest();
         request.setEmail("rahimhawaat@gmail.com");
         request.setPassword("olamidhbdfdvddychjjljiojhgfgffcfgd");
-        request.setFirstName("Hawanah");
-        request.setLastName("Temitope");
+        request.setUserName("Hawanah");
         assertThrows(PasswordSizeException.class, () -> {
             authService.register(request);
         });
     }
 
     @Test
-    public void testThatUserCanLogin(){
+    public void testThatUserCanLoginWithCorrectDetails(){
         LoginRequest request = new LoginRequest();
         request.setEmail("raheemhawanat@gmail.com");
         request.setPassword("RaheemOlamide");
 
         LoginResponse response = authService.login(request);
 
+        assertEquals("Login successful", response.getMessage());
+    }
+
+    @Test
+    public void testThatUserCanLoginWithGoogleDetails(){
+        OAuthRequest request = new OAuthRequest();
+        request.setToken("XYZ5875895335HRNDWFXEIMHREDYGEKTHRTYNTNWEFTNFEXTENGYQOHXUIECYGUNRGRNETFGUIWKSYRGND564876");
+        LoginResponse response = googleService.verifyGoogleToken(request);
         assertEquals("Login successful", response.getMessage());
     }
 }

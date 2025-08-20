@@ -34,7 +34,7 @@ public class AuthServiceImplementation implements AuthService{
     @Override
     public RegisterUserResponse register(RegisterUserRequest request) {
         if(validations.existEmail(request.getEmail())) throw new EmailExistException("Email already exist!");
-        if(validations.emptyDetails(request.getFirstName(), request.getLastName(), request.getEmail(), request.getPassword())) throw new EmptyDetailsException("Empty detail is required");
+        if(validations.emptyDetails(request.getUserName(), request.getEmail(), request.getPassword())) throw new EmptyDetailsException("Empty detail is required");
         validations.validatePassword(request.getPassword());
         User user = Mapper.mapRequestToUser(request, passwordEncoder);
         userRepo.save(user);

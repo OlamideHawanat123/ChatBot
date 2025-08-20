@@ -4,17 +4,13 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.validator.constraints.UniqueElements;
 import org.springframework.data.mongodb.core.index.Indexed;
 
 @Getter
 @Setter
 public class RegisterUserRequest {
     @NotBlank(message = "First name cannot be blank")
-    private String firstName;
-
-    @NotBlank(message = "Last name cannot be blank")
-    private String lastName;
+    private String userName;
 
     @Indexed(unique = true)
     private String email;
