@@ -10,6 +10,7 @@ import org.olamide.rokbot.dto.requests.RegisterUserRequest;
 import org.olamide.rokbot.dto.responses.LoginResponse;
 import org.olamide.rokbot.dto.responses.RegisterUserResponse;
 import org.olamide.rokbot.service.AuthService;
+import org.olamide.rokbot.service.GoogleOAuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import static org.junit.jupiter.api.Assertions.*;
@@ -119,6 +120,7 @@ public class AuthServiceTest {
         OAuthRequest request = new OAuthRequest();
         request.setToken("XYZ5875895335HRNDWFXEIMHREDYGEKTHRTYNTNWEFTNFEXTENGYQOHXUIECYGUNRGRNETFGUIWKSYRGND564876");
         LoginResponse response = googleService.verifyGoogleToken(request);
+        assertNotNull(response);
         assertEquals("Login successful", response.getMessage());
     }
 }

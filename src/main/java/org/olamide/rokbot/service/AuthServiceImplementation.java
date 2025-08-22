@@ -11,10 +11,9 @@ import org.olamide.rokbot.dto.responses.RegisterUserResponse;
 import org.olamide.rokbot.model.data.User;
 import org.olamide.rokbot.model.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import static java.time.LocalDateTime.now;
 
 @Service
 public class AuthServiceImplementation implements AuthService{
@@ -53,6 +52,24 @@ public class AuthServiceImplementation implements AuthService{
 
         String token = jwtService.generateToken(user.getEmail());
         return new LoginResponse("Login successful", token);
+    }
+
+
+    @Override
+    public User findOrCreateUser(String email, String name) {
+        return userRepo.findUserByEmail(email)
+                .orElseGet(() -> {
+                    User newUser = new User();
+                    newUser.setEmail(email);
+                    newUser.setUserName(name);
+                    return userRepo.save(newUser);
+                });
+    }
+
+    @Override
+    public User loadUserByEmail(String email) {
+        return userRepo.findUserByEmail(email)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
     }
 
 

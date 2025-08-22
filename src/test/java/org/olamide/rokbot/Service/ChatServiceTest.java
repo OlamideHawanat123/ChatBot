@@ -3,6 +3,7 @@ package org.olamide.rokbot.Service;
 import org.junit.jupiter.api.Test;
 import org.olamide.rokbot.dto.requests.ChatRequest;
 import org.olamide.rokbot.dto.responses.ChatResponse;
+import org.olamide.rokbot.service.ChatService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
